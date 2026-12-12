@@ -1,12 +1,23 @@
 # Transparent Gif Loop 🎞️
 
-![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-MIT-blue?style=flat-square) ![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square) ![Claude Skill](https://img.shields.io/badge/Claude-skill-d97757?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square) [![Release](https://img.shields.io/github/v/release/BrinShadewater/Transparent-Gif-Loop-Skill?style=flat-square)](https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill/releases/latest)
+
+[Release notes](RELEASE.md) · [Changelog](CHANGELOG.md)
 
 Takes an animated GIF with a matte-black background and gives you back a clean, transparent, properly-looping WebP.
 
 Built for the specific and very common problem of a spinning 3D render, sticker, or reaction GIF that was exported onto black, snaps visibly at the loop seam, and plays about 40% too fast for comfort.
 
 ## 📦 Install
+
+**Try the ZIP.** Download the versioned ZIP from [the latest release](https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill/releases/latest) under **Assets**. Extract it and open a terminal in the folder containing `SKILL.md` and `scripts`. No agent or Git required.
+
+```shell
+python -m pip install Pillow
+python examples/run_demo.py
+```
+
+The offline demo makes a bouncing ball GIF on black, then checks the transparent loop and a still at the top of the bounce. It cleans up afterwards. Run `python examples/run_demo.py --output demo` to keep `bounce.gif`, `bounce.webp` and `apex.webp` in a new `demo` folder.
 
 **As an agent skill** (Claude Code, Codex) — clone it into your skills directory so the
 agent picks up `SKILL.md`:
@@ -17,7 +28,7 @@ git clone https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill ~/.claude
 
 Codex users: swap `~/.claude/skills` for `~/.codex/skills`.
 
-**Standalone** — it is a single Python script, no agent required:
+**Standalone from Git**
 
 ```shell
 git clone https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill
@@ -28,8 +39,8 @@ python scripts/process_gif.py --help
 
 ## ⚙️ Requirements
 
-- Python 3
-- Pillow (`python -m pip install Pillow`)
+- Python 3.10+
+- Pillow with animated WebP support
 
 ## 🚀 Quick Start
 
