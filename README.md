@@ -47,7 +47,7 @@ python scripts/process_gif.py still input.gif output.webp --still-frame 0 --size
 
 ## 🔧 What It Actually Does
 
-- Removes near-black matte pixels using an alpha threshold
+- Preserves existing transparency when removing near-black matte pixels
 - Resizes frames for web delivery
 - Retimes playback with a speed scale
 - Interpolates midpoint frames between adjacent frames for smoother motion
@@ -84,9 +84,12 @@ Animated WebP is almost always a better web target than GIF once the cleanup is 
 
 ```text
 SKILL.md                Skill definition and workflow
-scripts/process_gif.py  The whole tool — animated and still modes
+scripts/process_gif.py  Animated and still modes
+scripts/smoke_test.py   Checks transparency, timing and the loop seam
 agents/openai.yaml      Agent-facing config
 ```
+
+Run `python scripts/smoke_test.py` from the repository root to check the converter without supplying artwork.
 
 ## 🔗 Related
 
