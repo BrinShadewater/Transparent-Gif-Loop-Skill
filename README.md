@@ -8,6 +8,12 @@ Takes an animated GIF with a matte-black background and gives you back a clean, 
 
 Built for the specific and very common problem of a spinning 3D render, sticker, or reaction GIF that was exported onto black, snaps visibly at the loop seam, and plays about 40% too fast for comfort.
 
+![A pixel-art submarine on black. At threshold 10 the checkerboard shows through the bottom of the hull. At threshold 4 the hull is intact and the background is transparent.](docs/thresholds.png)
+
+The default threshold of `10` removes the black background and takes a worrying amount of submarine with it. The shadow under the portholes measures `8` in greyscale, so `--threshold 4` keeps it.
+
+[Original GIF](docs/sub.gif) · [Transparent loop (2.16 seconds)](docs/sub-loop.webp) · [Transparent still](docs/sub-still.webp)
+
 ## 📦 Install
 
 **Try the ZIP.** Download the versioned ZIP from [the latest release](https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill/releases/latest) under **Assets**. Extract it and open a terminal in the folder containing `SKILL.md` and `scripts`. No agent or Git required.
@@ -44,16 +50,17 @@ python scripts/process_gif.py --help
 
 ## 🚀 Quick Start
 
-Transparent animated WebP:
+Save the [original GIF](docs/sub.gif) as `sub.gif` beside `SKILL.md`. Try frame zero both ways and open the two stills on a light background.
 
 ```shell
-python scripts/process_gif.py animated input.gif output.webp --size 220 --threshold 10
+python scripts/process_gif.py still sub.gif default.webp
+python scripts/process_gif.py still sub.gif sub-still.webp --threshold 4
 ```
 
-Transparent still frame:
+Now make the loop. The sub already bobs back into place, so we can skip the extra frames and keep the pixel art crisp.
 
 ```shell
-python scripts/process_gif.py still input.gif output.webp --still-frame 0 --size 275 --threshold 10
+python scripts/process_gif.py animated sub.gif sub-loop.webp --threshold 4 --midpoint-frames 0 --bridge-frames 0
 ```
 
 ## 🔧 What It Actually Does
