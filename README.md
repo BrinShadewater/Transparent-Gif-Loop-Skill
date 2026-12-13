@@ -50,7 +50,7 @@ python scripts/process_gif.py --help
 
 ## 🚀 Quick Start
 
-Save the [original GIF](docs/sub.gif) as `sub.gif` beside `SKILL.md`. Try frame zero both ways and open the two stills on a light background.
+Copy `docs/sub.gif` beside `SKILL.md`. If you have the v0.1.0 ZIP, [download the original GIF](https://raw.githubusercontent.com/BrinShadewater/Transparent-Gif-Loop-Skill/ec7313b3de40959eca0d95d9ba4bb6760846342d/docs/sub.gif) and save it there as `sub.gif`. Try frame zero both ways and open the two stills on a light background.
 
 ```shell
 python scripts/process_gif.py still sub.gif default.webp

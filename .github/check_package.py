@@ -15,6 +15,10 @@ README.md LICENSE RELEASE.md CHANGELOG.md
 scripts/process_gif.py
 scripts/smoke_test.py
 examples/run_demo.py
+docs/sub.gif
+docs/sub-loop.webp
+docs/sub-still.webp
+docs/thresholds.png
 """.split()
 SKILLS = {
     "transparent-gif-loop": "SKILL.md",
@@ -55,6 +59,31 @@ def check_example(home):
 
     run("scripts/smoke_test.py")
     run("examples/run_demo.py")
+
+    # The ball demo can't catch a dark hull disappearing with the black matte.
+    from PIL import Image
+
+    source = "docs/sub.gif"
+    for threshold, expected_alpha in [(10, 0), (4, 255)]:
+        out = home / f"still-{threshold}.webp"
+        args = [] if threshold == 10 else ["--threshold", "4"]
+        run("scripts/process_gif.py", "still", source, str(out), *args)
+        with Image.open(out) as still:
+            alpha = still.convert("RGBA").getchannel("A")
+            if alpha.getpixel((0, 0)) != 0 or alpha.getpixel((110, 108)) != expected_alpha:
+                raise SystemExit(f"Unexpected background or hull alpha at threshold {threshold}")
+
+    loop = home / "sub-loop.webp"
+    run("scripts/process_gif.py", "animated", source, str(loop), "--threshold", "4",
+        "--midpoint-frames", "0", "--bridge-frames", "0")
+    with Image.open(loop) as image:
+        duration = 0
+        for frame in range(image.n_frames):
+            image.seek(frame)
+            image.load()
+            duration += image.info["duration"]
+        if image.n_frames != 24 or duration != 2160:
+            raise SystemExit("Expected the 24-frame, 2.16-second submarine loop")
 
 
 if __name__ == "__main__":
