@@ -16,6 +16,8 @@ The default threshold of `10` removes the black background and takes a worrying 
 
 ## 📦 Install
 
+> The [v0.1.0](https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill/releases/tag/v0.1.0) ZIP includes the bouncing ball demo. The submarine is a separate download in [Quick Start](#-quick-start).
+
 **Try the ZIP.** Download the versioned ZIP from [the latest release](https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill/releases/latest) under **Assets**. Extract it and open a terminal in the folder containing `SKILL.md` and `scripts`. No agent or Git required.
 
 ```shell
@@ -50,7 +52,7 @@ python scripts/process_gif.py --help
 
 ## 🚀 Quick Start
 
-Copy `docs/sub.gif` beside `SKILL.md`. If you have the v0.1.0 ZIP, [download the original GIF](https://raw.githubusercontent.com/BrinShadewater/Transparent-Gif-Loop-Skill/ec7313b3de40959eca0d95d9ba4bb6760846342d/docs/sub.gif) and save it there as `sub.gif`. Try frame zero both ways and open the two stills on a light background.
+If your checkout includes `docs/sub.gif`, copy it beside `SKILL.md`. Otherwise [download the original GIF](https://raw.githubusercontent.com/BrinShadewater/Transparent-Gif-Loop-Skill/ec7313b3de40959eca0d95d9ba4bb6760846342d/docs/sub.gif) and save it there as `sub.gif`. Try frame zero both ways and open the two stills on a light background.
 
 ```shell
 python scripts/process_gif.py still sub.gif default.webp
